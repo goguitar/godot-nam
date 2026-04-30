@@ -1,0 +1,11 @@
+[configuration]
+entry_symbol = "gdext_nam_init"
+compatibility_minimum = "4.5"
+
+[libraries]
+linux.debug.x86_64 = "res://addons/godot_nam/bin/libgodot_nam.so"
+linux.release.x86_64 = "res://addons/godot_nam/bin/libgodot_nam.so"
+windows.debug.x86_64 = "res://addons/godot_nam/bin/godot_nam.dll"
+windows.release.x86_64 = "res://addons/godot_nam/bin/godot_nam.dll"
+macos.debug = "res://addons/godot_nam/bin/libgodot_nam.dylib"
+macos.release = "res://addons/godot_nam/bin/libgodot_nam.dylib"

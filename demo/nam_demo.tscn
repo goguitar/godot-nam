@@ -1,0 +1,186 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://demo/nam_demo.gd" id="1_tg72n"]
+
+[node name="NAMDemo" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_tg72n")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.0588235, 0.0784314, 0.105882, 1)
+
+[node name="TitleLabel" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 10
+anchor_left = 0.25
+anchor_right = 0.75
+offset_top = 8.0
+offset_bottom = 42.0
+theme_override_font_sizes/font_size = 24
+horizontal_alignment = 1
+text = "AudioEffectNAM Demo / Test Scene"
+
+[node name="AmpsPanel" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 0
+offset_left = 16.0
+offset_top = 56.0
+offset_right = 360.0
+offset_bottom = 320.0
+
+[node name="AmpsVBox" type="VBoxContainer" parent="AmpsPanel"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="AmpsTitle" type="Label" parent="AmpsPanel/AmpsVBox"]
+layout_mode = 2
+text = "Amps (Top Left)"
+
+[node name="AmpsList" type="ItemList" parent="AmpsPanel/AmpsVBox"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="CabsPanel" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 0
+offset_left = 16.0
+offset_top = 344.0
+offset_right = 360.0
+offset_bottom = 700.0
+
+[node name="CabsVBox" type="VBoxContainer" parent="CabsPanel"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="CabsTitle" type="Label" parent="CabsPanel/CabsVBox"]
+layout_mode = 2
+text = "Cabinets (Bottom Left)"
+
+[node name="CabsList" type="ItemList" parent="CabsPanel/CabsVBox"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="PrePanel" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 0
+offset_left = 920.0
+offset_top = 56.0
+offset_right = 1264.0
+offset_bottom = 320.0
+
+[node name="PreVBox" type="VBoxContainer" parent="PrePanel"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="PreTitle" type="Label" parent="PrePanel/PreVBox"]
+layout_mode = 2
+text = "Pre-Amp Pedals (Top Right)"
+
+[node name="PreFxList" type="ItemList" parent="PrePanel/PreVBox"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="PostPanel" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 0
+offset_left = 920.0
+offset_top = 344.0
+offset_right = 1264.0
+offset_bottom = 700.0
+
+[node name="PostVBox" type="VBoxContainer" parent="PostPanel"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="PostTitle" type="Label" parent="PostPanel/PostVBox"]
+layout_mode = 2
+text = "Post-Amp Effects (Bottom Right)"
+
+[node name="PostFxList" type="ItemList" parent="PostPanel/PostVBox"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="CenterPanel" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 0
+offset_left = 390.0
+offset_top = 160.0
+offset_right = 890.0
+offset_bottom = 590.0
+
+[node name="CenterVBox" type="VBoxContainer" parent="CenterPanel"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="CenterTitle" type="Label" parent="CenterPanel/CenterVBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+horizontal_alignment = 1
+text = "Center VU Meter"
+
+[node name="ManualHint" type="Label" parent="CenterPanel/CenterVBox"]
+layout_mode = 2
+autowrap_mode = 2
+text = "Manual step: add AudioEffectNAM to the 'Guitar Input' bus in the Audio panel. Then pick a .nam amp and click Apply Amp."
+
+[node name="VuLeftLabel" type="Label" parent="CenterPanel/CenterVBox"]
+layout_mode = 2
+text = "VU Left"
+
+[node name="VuLeft" type="ProgressBar" parent="CenterPanel/CenterVBox"]
+layout_mode = 2
+max_value = 100.0
+
+[node name="VuRightLabel" type="Label" parent="CenterPanel/CenterVBox"]
+layout_mode = 2
+text = "VU Right"
+
+[node name="VuRight" type="ProgressBar" parent="CenterPanel/CenterVBox"]
+layout_mode = 2
+max_value = 100.0
+
+[node name="DatasetLabel" type="Label" parent="CenterPanel/CenterVBox"]
+layout_mode = 2
+text = "Rock Guitar Dataset File"
+
+[node name="DatasetFiles" type="OptionButton" parent="CenterPanel/CenterVBox"]
+layout_mode = 2
+
+[node name="Buttons" type="HBoxContainer" parent="CenterPanel/CenterVBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="RefreshButton" type="Button" parent="CenterPanel/CenterVBox/Buttons"]
+layout_mode = 2
+text = "Refresh"
+
+[node name="ApplyAmpButton" type="Button" parent="CenterPanel/CenterVBox/Buttons"]
+layout_mode = 2
+text = "Apply Amp"
+
+[node name="PlayButton" type="Button" parent="CenterPanel/CenterVBox/Buttons"]
+layout_mode = 2
+text = "Play Dataset"
+
+[node name="StopButton" type="Button" parent="CenterPanel/CenterVBox/Buttons"]
+layout_mode = 2
+text = "Stop"
+
+[node name="StatusLabel" type="Label" parent="CenterPanel/CenterVBox"]
+layout_mode = 2
+autowrap_mode = 2
+text = "Status"
+
+[node name="AudioPlayer" type="AudioStreamPlayer" parent="."]
+bus = &"Guitar Input"

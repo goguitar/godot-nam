@@ -1,0 +1,18 @@
+; Engine configuration file.
+; It's best edited using the editor and not directly.
+
+config_version=5
+
+[application]
+
+config/name="godot-nam"
+run/main_scene="res://demo/nam_demo.tscn"
+config/features=PackedStringArray("4.5")
+
+[audio]
+
+driver/enable_input=true
+
+[rendering]
+
+renderer/rendering_method="forward_plus"
